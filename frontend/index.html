@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Task Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true">✓</span> Campus Task Tracker</div>
+    <button id="logout" class="secondary" hidden>Keluar</button>
+  </header>
+  <main>
+    <section id="auth" class="auth" aria-labelledby="auth-title">
+      <div class="auth-panel">
+        <p class="kicker">Campus Task Tracker</p>
+        <h1 id="auth-title">Masuk</h1>
+        <p id="auth-intro" class="muted">Masuk untuk melihat dan mengelola tugas kuliahmu.</p>
+        <form id="auth-form">
+          <label id="name-field" hidden>Nama lengkap<input name="name" maxlength="80" autocomplete="name" placeholder="Nama lengkap"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="nama@kampus.ac.id" required></label>
+          <label>Kata sandi<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Minimal 8 karakter" required></label>
+          <p id="auth-error" class="feedback" role="status" hidden></p>
+          <button class="primary" id="auth-submit">Masuk</button>
+        </form>
+        <p class="switch"><span id="switch-copy">Belum punya akun?</span> <button id="switch-mode" class="text-button">Daftar</button></p>
+      </div>
+    </section>
+    <section id="dashboard" class="page" aria-labelledby="dashboard-title" hidden>
+      <div class="page-heading">
+        <div><p class="kicker">Dashboard</p><h1 id="dashboard-title">Tugas kuliah</h1><p class="muted" id="welcome"></p></div>
+        <button id="open-task" class="primary">+ Tambah tugas</button>
+      </div>
+      <div class="summary" aria-label="Ringkasan tugas">
+        <div><span>Belum mulai</span><strong id="count-new">0</strong></div>
+        <div><span>Dikerjakan</span><strong id="count-active">0</strong></div>
+        <div><span>Selesai</span><strong id="count-done">0</strong></div>
+      </div>
+      <div class="task-panel">
+        <h2>Daftar tugas</h2>
+        <div class="toolbar">
+          <label>Cari tugas<input id="search" type="search" placeholder="Judul atau mata kuliah"></label>
+          <label>Filter status<select id="filter"><option value="">Semua status</option><option>Belum mulai</option><option>Dikerjakan</option><option>Selesai</option></select></label>
+        </div>
+        <p id="dashboard-error" class="feedback" role="status" hidden></p>
+        <p id="empty" class="muted" hidden></p>
+        <div id="table-wrap" class="table-wrap" hidden>
+          <table>
+            <thead><tr><th scope="col">Tugas</th><th scope="col">Tenggat</th><th scope="col">Status</th></tr></thead>
+            <tbody id="tasks"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <dialog id="task-dialog" aria-labelledby="task-title">
+      <form id="task-form">
+        <div class="dialog-heading"><h2 id="task-title">Tambah tugas</h2><button type="button" class="text-button" id="close-task" aria-label="Tutup">×</button></div>
+        <label>Judul tugas<input name="title" maxlength="120" required></label>
+        <label>Mata kuliah<input name="course" maxlength="80" required></label>
+        <label>Tenggat<input name="due_date" type="date" required></label>
+        <p id="task-error" class="feedback" role="status" hidden></p>
+        <button class="primary">Simpan tugas</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
