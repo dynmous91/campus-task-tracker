@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 # campus-task-tracker
-=======
-# Campus Task Tracker
 
 Prototipe Tugas 11 untuk mencatat tugas kuliah. Browser memuat antarmuka HTML, CSS dan JavaScript, lalu memanggil API JSON melalui HTTP pada origin yang sama. Backend Python memakai SQLite untuk praktikum satu mesin.
 
